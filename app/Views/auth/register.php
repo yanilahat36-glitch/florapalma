@@ -1,109 +1,93 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar - SawitSmart</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="<?= base_url('assets/css/refined.css') ?>" rel="stylesheet">
-    <style>
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        @media (max-width: 576px) { .form-row { grid-template-columns: 1fr; } }
-        .auth-form select {
-            width: 100%; padding: 0.75rem 1rem;
-            border: 1.5px solid #e2e8f0; border-radius: 10px;
-            font-size: 0.95rem; background: white;
-        }
-        .auth-form select:focus { border-color: #10b981; outline: none; box-shadow: 0 0 0 3px rgba(16,185,129,0.15); }
-        .error-list { background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 1rem; margin-bottom: 1.25rem; }
-        .error-list ul { margin: 0; padding-left: 1.25rem; }
-        .error-list li { color: #b91c1c; font-size: 0.9rem; margin-bottom: 0.25rem; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun Baru - FloraPalma</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="<?= base_url('css/florapalma.css') ?>">
+  
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff5f8 0%, #fdf2f8 35%, #fff7ed 70%, #f0fdf4 100%);
+      padding: 20px;
+    }
+    .register-card {
+      max-width: 480px;
+      width: 100%;
+      border-radius: 28px;
+      padding: 40px 35px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(251, 207, 232, 0.8);
+      box-shadow: 0 20px 40px -15px rgba(236, 72, 153, 0.15);
+    }
+  </style>
 </head>
 <body>
-    <div class="auth-page">
-        <div class="auth-card auth-card-wide">
-            <div class="auth-logo">
-                <div class="brand-icon"><i class="fas fa-user-plus"></i></div>
-                <h1>Buat Akun Baru</h1>
-                <p>Daftar untuk mengakses platform SawitSmart</p>
-            </div>
 
-            <?php if (session()->getFlashdata('error')): ?>
-                <div class="auth-alert auth-alert-danger">
-                    <i class="fas fa-exclamation-circle me-2"></i><?= session()->getFlashdata('error') ?>
-                </div>
-            <?php endif; ?>
-
-            <?php if (session()->has('errors')): ?>
-                <div class="error-list">
-                    <ul>
-                        <?php foreach (session('errors') as $errors): ?>
-                            <?php foreach ((array) $errors as $error): ?>
-                                <li><?= $error ?></li>
-                            <?php endforeach; ?>
-                        <?php endforeach; ?>
-                    </ul>
-                </div>
-            <?php endif; ?>
-
-            <form method="POST" action="<?= base_url('auth/register') ?>" class="auth-form">
-                <?= csrf_field() ?>
-
-                <div class="form-group">
-                    <label for="name">Nama Lengkap</label>
-                    <input type="text" id="name" name="name" required value="<?= old('name') ?>">
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required value="<?= old('email') ?>">
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="password">Password</label>
-                        <input type="password" id="password" name="password" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="password_confirm">Konfirmasi Password</label>
-                        <input type="password" id="password_confirm" name="password_confirm" required>
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="phone">No. Telepon</label>
-                        <input type="tel" id="phone" name="phone" value="<?= old('phone') ?>">
-                    </div>
-                    <div class="form-group">
-                        <label for="organization_type">Tipe Organisasi</label>
-                        <select id="organization_type" name="organization_type">
-                            <option value="petani" <?= old('organization_type') === 'petani' ? 'selected' : '' ?>>Petani</option>
-                            <option value="koperasi" <?= old('organization_type') === 'koperasi' ? 'selected' : '' ?>>Koperasi</option>
-                            <option value="lainnya" <?= old('organization_type') === 'lainnya' ? 'selected' : '' ?>>Lainnya</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="organization">Nama Organisasi / Kelompok</label>
-                    <input type="text" id="organization" name="organization" value="<?= old('organization') ?>">
-                </div>
-
-                <button type="submit" class="auth-btn mt-2">Daftar Akun</button>
-            </form>
-
-            <div class="auth-footer">
-                <p class="text-muted mb-2" style="font-size: 0.9rem;">Sudah punya akun?</p>
-                <a href="<?= base_url('auth/login') ?>">Masuk Sekarang →</a>
-                <p class="mt-3 mb-0">
-                    <a href="<?= base_url('/') ?>" style="font-size: 0.85rem; color: #94a3b8;">← Kembali ke Beranda</a>
-                </p>
-            </div>
-        </div>
+  <div class="register-card">
+    <div class="text-center mb-4">
+      <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px; border-radius: 20px; background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%); color: #fff; font-size: 28px; box-shadow: 0 10px 25px rgba(236, 72, 153, 0.35);">
+        <i class="fa-solid fa-user-plus"></i>
+      </div>
+      <h3 class="fw-bold brand-font" style="color: #be185d; margin-bottom: 4px;">Daftar Akun FloraPalma</h3>
+      <p class="text-muted" style="font-size: 13px;">Buat akun staff perkebunan sawit baru</p>
     </div>
+
+    <!-- Alert Notifications -->
+    <?php if (session()->getFlashdata('error')) : ?>
+      <div class="alert alert-danger border-0 rounded-4 shadow-sm mb-4 py-2 px-3" role="alert" style="background: #ffe4e6; color: #be123c; font-size: 13px;">
+        <i class="fa-solid fa-circle-exclamation me-1"></i> <?= session()->getFlashdata('error') ?>
+      </div>
+    <?php endif; ?>
+
+    <form action="<?= base_url('auth/register') ?>" method="POST">
+      <?= csrf_field() ?>
+
+      <div class="mb-3">
+        <label for="name" class="form-label fw-semibold" style="font-size: 13px; color: #475569;">Nama Lengkap</label>
+        <input type="text" class="form-control form-control-flora" id="name" name="name" value="<?= old('name') ?>" placeholder="Contoh: Riyan Purwanto" required style="font-size: 14px;">
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label fw-semibold" style="font-size: 13px; color: #475569;">Alamat Email</label>
+        <input type="email" class="form-control form-control-flora" id="email" name="email" value="<?= old('email') ?>" placeholder="nama@domain.com" required style="font-size: 14px;">
+      </div>
+
+      <div class="mb-3">
+        <label for="phone" class="form-label fw-semibold" style="font-size: 13px; color: #475569;">No. Telepon / WhatsApp</label>
+        <input type="text" class="form-control form-control-flora" id="phone" name="phone" value="<?= old('phone') ?>" placeholder="0812xxxxxxxx" style="font-size: 14px;">
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="password" class="form-label fw-semibold" style="font-size: 13px; color: #475569;">Kata Sandi</label>
+          <input type="password" class="form-control form-control-flora" id="password" name="password" placeholder="Minimal 6 karakter" required style="font-size: 14px;">
+        </div>
+        <div class="col-md-6 mb-4">
+          <label for="password_confirm" class="form-label fw-semibold" style="font-size: 13px; color: #475569;">Konfirmasi</label>
+          <input type="password" class="form-control form-control-flora" id="password_confirm" name="password_confirm" placeholder="Ulangi password" required style="font-size: 14px;">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-rose w-100 py-3 mb-3 text-uppercase fw-bold" style="letter-spacing: 0.5px; font-size: 14px;">
+        Daftar Sekarang <i class="fa-solid fa-check ms-2"></i>
+      </button>
+    </form>
+
+    <div class="text-center mt-3">
+      <span class="text-muted" style="font-size: 13px;">Sudah punya akun?</span>
+      <a href="<?= base_url('auth/login') ?>" class="fw-bold ms-1" style="color: #be185d; text-decoration: none;">Masuk disini</a>
+    </div>
+  </div>
+
 </body>
 </html>

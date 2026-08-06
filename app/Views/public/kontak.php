@@ -21,7 +21,7 @@
                 </div>
                 <?php endif; ?>
 
-                <form action="<?= base_url('kontak/submit') ?>" method="POST" class="ss-form">
+                <form action="/kontak/submit" method="POST" class="ss-form">
                     <?= csrf_field() ?>
 
                     <div class="mb-3">

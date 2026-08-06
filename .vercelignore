@@ -1,0 +1,31 @@
+# File dan folder yang tidak perlu di-deploy ke Vercel
+
+# Writable directory (akan dibuat otomatis di /tmp)
+writable/
+
+# Test files
+tests/
+
+# Development tools
+phpunit.dist.xml
+.phpunit.result.cache
+
+# Environment files (set via Vercel Dashboard)
+.env
+.env.*
+!.env.vercel.example
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Git
+.git/
+.github/
+
+# Backup
+*.bak
+*.swp
+*.tmp

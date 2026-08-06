@@ -381,7 +381,7 @@ async function startPayment(amount, keterangan) {
     fd.append(getCsrfName(), csrfToken);
 
     try {
-        const res  = await fetch('<?= base_url('payment/create') ?>', { method:'POST', body: fd });
+        const res  = await fetch('/payment/create', { method:'POST', body: fd });
         const json = await res.json();
 
         if (!json.success) {
@@ -417,7 +417,7 @@ function startPolling() {
         if (!currentOrderId || pollCount > MAX_POLLS) { stopPolling(); return; }
 
         try {
-            const res  = await fetch('<?= base_url('payment/check-status') ?>/' + currentOrderId);
+            const res  = await fetch('/payment/check-status/' + currentOrderId);
             const json = await res.json();
 
             if (!json.success) return;

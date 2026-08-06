@@ -93,7 +93,7 @@
                     <h3 class="fw-bold">Jangan Lewatkan Kegiatan Kami</h3>
                     <p class="text-muted">Daftar untuk menerima notifikasi tentang kegiatan dan event terbaru SawitSmart.</p>
                 </div>
-                <form id="activity-form" action="<?= base_url('api/subscribe') ?>" method="POST" class="d-flex gap-2">
+                <form id="activity-form" action="/api/subscribe" method="POST" class="d-flex gap-2">
                     <input type="email" name="email" class="form-control" placeholder="Masukkan email Anda" required>
                     <button type="submit" class="btn btn-success">Daftar</button>
                 </form>

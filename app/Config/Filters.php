@@ -44,27 +44,6 @@ class Filters extends BaseFilters
     public array $globals = [
         'before' => [
             'invalidchars',
-            'csrf' => ['except' => [
-                'api/farms',
-                'api/farms/*',
-                'api/zones',
-                'api/zones/*',
-                'api/tbs',
-                'api/tbs/*',
-                'api/production',
-                'api/production/*',
-                'api/harvesting',
-                'api/harvesting/*',
-                'api/farm-settings',
-                'api/farm-settings/*',
-                'api/dashboard/*',
-                'api/import/*',
-                'api/export/*',
-                'api/alerts/*',
-                'api/status/system',
-                'api/status/summary',
-                'api/docs/*',
-            ]],
         ],
         'after' => [
             'secureheaders',
@@ -78,12 +57,13 @@ class Filters extends BaseFilters
             'before' => [
                 'dashboard',
                 'dashboard/*',
-                'palm-dashboard',
-                'palm-dashboard/*',
+                'kebun',
+                'kebun/*',
+                'blok',
+                'blok/*',
+                'panen',
+                'panen/*',
             ],
-        ],
-        'apiauth' => [
-            'before' => ['api/*'],
         ],
     ];
 }

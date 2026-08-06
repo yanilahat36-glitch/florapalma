@@ -1,118 +1,259 @@
 <?= $this->extend('layouts/main') ?>
+
 <?= $this->section('content') ?>
 
-<!-- Page Header -->
-<section class="page-header bg-success text-white py-5">
-    <div class="container">
-        <h1>Dashboard</h1>
-        <p class="lead">Selamat datang, <?= esc($user_name) ?></p>
+<!-- Welcome Banner -->
+<div class="card-glass p-4 mb-4 position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(253, 242, 248, 0.95) 0%, rgba(255, 247, 237, 0.95) 100%);">
+  <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 relative-z">
+    <div>
+      <span class="badge badge-rose mb-2"><i class="fa-solid fa-sparkles me-1"></i> Dashboard FloraPalma</span>
+      <h3 class="fw-bold brand-font text-dark mb-1">Halo, <?= esc($user_name ?? 'Administrator') ?>! 🌸</h3>
+      <p class="text-muted m-0" style="font-size: 14px;">Berikut ringkasan statistik perkebunan sawit & hasil panen Anda hari ini.</p>
     </div>
-</section>
+    <div>
+      <a href="<?= base_url('panen/create') ?>" class="btn btn-rose text-nowrap">
+        <i class="fa-solid fa-plus me-1"></i> Catat Hasil Panen
+      </a>
+    </div>
+  </div>
+</div>
 
-<!-- Dashboard Content -->
-<section class="py-5">
-    <div class="container">
-        <div class="row g-4">
-            <!-- Welcome Card -->
-            <div class="col-lg-8">
-                <div class="bg-light p-5 rounded-3 border border-success mb-4">
-                    <h3 class="fw-bold mb-3">Halo, <?= esc($user_name) ?>! 👋</h3>
-                    <p class="text-muted mb-3">
-                        Selamat datang di Dashboard SawitSmart. Di sini Anda dapat mengelola akun dan mengakses semua fitur platform kami.
-                    </p>
-                    <div class="alert alert-info" role="alert">
-                        <strong>Email Anda:</strong> <?= esc($user_email) ?>
-                    </div>
-                </div>
+<!-- 3 Stat Cards Utama (Tugas 1 Requirement) -->
+<div class="row g-4 mb-4">
+  <!-- Stat 1: Total Kebun -->
+  <div class="col-12 col-sm-6 col-xl-4">
+    <div class="card-glass p-4 d-flex align-items-center justify-content-between">
+      <div>
+        <span class="text-muted text-uppercase fw-semibold" style="font-size: 12px; letter-spacing: 0.5px;">Total Kebun</span>
+        <h2 class="fw-bold brand-font my-1" style="color: #be185d;"><?= number_format($total_kebun) ?> <span style="font-size: 16px; font-weight: normal; color: #64748b;">Lokasi</span></h2>
+        <small class="text-success"><i class="fa-solid fa-square-check me-1"></i> Kebun Aktif Terdaftar</small>
+      </div>
+      <div class="stat-card-icon stat-icon-rose">
+        <i class="fa-solid fa-tree"></i>
+      </div>
+    </div>
+  </div>
 
-                <!-- Quick Actions -->
-                <div class="mb-5">
-                    <h4 class="fw-bold mb-3">Akses Cepat</h4>
-                    <div class="row g-3">
-                        <div class="col-sm-6">
-                            <a href="<?= base_url('produk/sim-sawit') ?>" class="btn btn-success btn-lg w-100">
-                                <i class="fas fa-leaf me-2"></i>SIM Sawit
-                            </a>
-                        </div>
-                        <div class="col-sm-6">
-                            <a href="<?= base_url('produk/sim-koperasi') ?>" class="btn btn-success btn-lg w-100">
-                                <i class="fas fa-handshake me-2"></i>SIM Koperasi
-                            </a>
-                        </div>
-                        <div class="col-sm-6">
-                            <a href="<?= base_url('produk/analytics') ?>" class="btn btn-success btn-lg w-100">
-                                <i class="fas fa-chart-bar me-2"></i>Analitik
-                            </a>
-                        </div>
-                        <div class="col-sm-6">
-                            <a href="<?= base_url('kontak') ?>" class="btn btn-success btn-lg w-100">
-                                <i class="fas fa-phone me-2"></i>Hubungi Kami
-                            </a>
-                        </div>
-                    </div>
-                </div>
+  <!-- Stat 2: Total Luas Lahan -->
+  <div class="col-12 col-sm-6 col-xl-4">
+    <div class="card-glass p-4 d-flex align-items-center justify-content-between">
+      <div>
+        <span class="text-muted text-uppercase fw-semibold" style="font-size: 12px; letter-spacing: 0.5px;">Total Luas Lahan</span>
+        <h2 class="fw-bold brand-font my-1" style="color: #047857;"><?= number_format($total_luas_lahan, 2) ?> <span style="font-size: 16px; font-weight: normal; color: #64748b;">Ha</span></h2>
+        <small class="text-muted"><i class="fa-solid fa-map-location-dot me-1 text-emerald"></i> Hektar Lahan Terkelola</small>
+      </div>
+      <div class="stat-card-icon stat-icon-emerald">
+        <i class="fa-solid fa-vector-square"></i>
+      </div>
+    </div>
+  </div>
 
-                <!-- Account Information -->
-                <div>
-                    <h4 class="fw-bold mb-3">Informasi Akun</h4>
-                    <div class="table-responsive">
-                        <table class="table table-bordered">
-                            <tbody>
-                                <tr>
-                                    <td><strong>Nama</strong></td>
-                                    <td><?= esc($user_name) ?></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Email</strong></td>
-                                    <td><?= esc($user_email) ?></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Status</strong></td>
-                                    <td><span class="badge bg-success">Aktif</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
+  <!-- Stat 3: Total Produksi Bulan Ini -->
+  <div class="col-12 col-sm-12 col-xl-4">
+    <div class="card-glass p-4 d-flex align-items-center justify-content-between">
+      <div>
+        <span class="text-muted text-uppercase fw-semibold" style="font-size: 12px; letter-spacing: 0.5px;">Produksi Bulan Ini</span>
+        <h2 class="fw-bold brand-font my-1" style="color: #b45309;"><?= number_format($total_produksi_bulan, 2) ?> <span style="font-size: 16px; font-weight: normal; color: #64748b;">Kg</span></h2>
+        <small class="text-warning"><i class="fa-solid fa-weight-hanging me-1"></i> Total Tonase Panen</small>
+      </div>
+      <div class="stat-card-icon stat-icon-gold">
+        <i class="fa-solid fa-scale-balanced"></i>
+      </div>
+    </div>
+  </div>
+</div>
 
-            <!-- Sidebar -->
-            <div class="col-lg-4">
-                <!-- Help & Support -->
-                <div class="feature-box p-4 rounded-3 bg-white shadow-sm mb-4">
-                    <i class="fas fa-question-circle fa-2x text-success mb-3"></i>
-                    <h5 class="fw-bold mb-2">Bantuan & Dukungan</h5>
-                    <p class="text-muted text-sm mb-3">Butuh bantuan? Lihat panduan lengkap kami atau hubungi tim support.</p>
-                    <a href="<?= base_url('panduan') ?>" class="btn btn-sm btn-outline-success">Buka Panduan</a>
-                </div>
-
-                <!-- News -->
-                <div class="feature-box p-4 rounded-3 bg-white shadow-sm mb-4">
-                    <i class="fas fa-newspaper fa-2x text-success mb-3"></i>
-                    <h5 class="fw-bold mb-2">Berita Terbaru</h5>
-                    <p class="text-muted text-sm mb-3">Ikuti perkembangan terbaru dan update dari SawitSmart.</p>
-                    <a href="<?= base_url('berita') ?>" class="btn btn-sm btn-outline-success">Baca Berita</a>
-                </div>
-
-                <!-- Events -->
-                <div class="feature-box p-4 rounded-3 bg-white shadow-sm">
-                    <i class="fas fa-calendar-alt fa-2x text-success mb-3"></i>
-                    <h5 class="fw-bold mb-2">Kegiatan & Event</h5>
-                    <p class="text-muted text-sm mb-3">Jangan lewatkan webinar dan workshop eksklusif kami.</p>
-                    <a href="<?= base_url('kegiatan') ?>" class="btn btn-sm btn-outline-success">Lihat Kegiatan</a>
-                </div>
-            </div>
+<!-- Section Grafik Hasil Panen (Tugas 1 Requirement) & Table Terkini -->
+<div class="row g-4 mb-4">
+  <!-- Grafik Panen -->
+  <div class="col-12 col-lg-7">
+    <div class="card-glass p-4 h-100">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+          <h5 class="fw-bold brand-font m-0" style="color: #0f172a;"><i class="fa-solid fa-chart-line text-pink me-2"></i> Grafik Hasil Panen Sawit</h5>
+          <small class="text-muted">Tren volume hasil panen (Kg) berdasarkan tanggal panen</small>
         </div>
-    </div>
-</section>
+        <span class="badge badge-rose">Trend Update</span>
+      </div>
 
-<!-- Logout Button -->
-<section class="py-5 bg-light">
-    <div class="container text-center">
-        <a href="<?= base_url('auth/logout') ?>" class="btn btn-danger btn-lg">
-            <i class="fas fa-sign-out-alt me-2"></i>Logout
+      <div style="position: relative; height: 280px; width: 100%;">
+        <canvas id="harvestChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Info & Action Panel -->
+  <div class="col-12 col-lg-5">
+    <div class="card-glass p-4 h-100">
+      <h5 class="fw-bold brand-font mb-3" style="color: #0f172a;"><i class="fa-solid fa-rocket me-2 text-pink"></i> Akses Cepat Modul</h5>
+      
+      <div class="d-flex flex-column gap-3">
+        <a href="<?= base_url('kebun') ?>" class="p-3 rounded-4 border text-decoration-none d-flex align-items-center justify-content-between transition-all" style="background: #ffffff; border-color: #fbcfe8 !important;">
+          <div class="d-flex align-items-center gap-3">
+            <div class="p-2 rounded-3" style="background: #fce7f3; color: #be185d;">
+              <i class="fa-solid fa-seedling fs-5"></i>
+            </div>
+            <div>
+              <h6 class="m-0 fw-bold text-dark">Data Kebun Sawit</h6>
+              <small class="text-muted">Kelola lokasi, luas, & tahun tanam</small>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-muted"></i>
         </a>
-    </div>
-</section>
 
+        <a href="<?= base_url('blok') ?>" class="p-3 rounded-4 border text-decoration-none d-flex align-items-center justify-content-between transition-all" style="background: #ffffff; border-color: #fbcfe8 !important;">
+          <div class="d-flex align-items-center gap-3">
+            <div class="p-2 rounded-3" style="background: #d1fae5; color: #047857;">
+              <i class="fa-solid fa-cubes fs-5"></i>
+            </div>
+            <div>
+              <h6 class="m-0 fw-bold text-dark">Data Blok Kebun</h6>
+              <small class="text-muted">Kelola kode blok, pohon & status</small>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-muted"></i>
+        </a>
+
+        <a href="<?= base_url('panen') ?>" class="p-3 rounded-4 border text-decoration-none d-flex align-items-center justify-content-between transition-all" style="background: #ffffff; border-color: #fbcfe8 !important;">
+          <div class="d-flex align-items-center gap-3">
+            <div class="p-2 rounded-3" style="background: #fef3c7; color: #b45309;">
+              <i class="fa-solid fa-basket-shopping fs-5"></i>
+            </div>
+            <div>
+              <h6 class="m-0 fw-bold text-dark">Data Hasil Panen</h6>
+              <small class="text-muted">Catat & rekap tonase panen harian</small>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-muted"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tabel Record Panen Terkini -->
+<div class="card-glass p-4 mb-4">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h5 class="fw-bold brand-font m-0" style="color: #0f172a;"><i class="fa-solid fa-clock-rotate-left me-2 text-pink"></i> Catatan Panen Terbaru</h5>
+    <a href="<?= base_url('panen') ?>" class="btn btn-soft-pink text-nowrap" style="font-size: 13px;">Lihat Semua <i class="fa-solid fa-arrow-right ms-1"></i></a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table-flora align-middle">
+      <thead>
+        <tr>
+          <th>Tanggal Panen</th>
+          <th>Nama Kebun</th>
+          <th>Kode / Blok</th>
+          <th>Jumlah Panen (Kg)</th>
+          <th>Janjang</th>
+          <th>Catatan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php if (!empty($recent_harvests)) : ?>
+          <?php foreach ($recent_harvests as $row) : ?>
+            <tr>
+              <td class="fw-bold" style="color: #be185d;">
+                <i class="fa-regular fa-calendar me-1"></i> <?= date('d M Y', strtotime($row['harvest_date'])) ?>
+              </td>
+              <td class="fw-semibold"><?= esc($row['farm_name'] ?? 'N/A') ?></td>
+              <td>
+                <span class="badge badge-rose"><?= esc($row['zone_code'] ?? '-') ?></span>
+                <span class="ms-1"><?= esc($row['zone_name'] ?? '') ?></span>
+              </td>
+              <td class="fw-bold" style="color: #047857;"><?= number_format($row['weight_harvested_kg'], 2) ?> Kg</td>
+              <td><?= number_format($row['bunches_harvested'] ?? 0) ?> Janjang</td>
+              <td class="text-muted" style="font-size: 13px;"><?= esc($row['notes'] ?? '-') ?></td>
+            </tr>
+          <?php endforeach; ?>
+        <?php else : ?>
+          <tr>
+            <td colspan="6" class="text-center py-4 text-muted">Belum ada data hasil panen tercatat.</td>
+          </tr>
+        <?php endif; ?>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const ctx = document.getElementById('harvestChart').getContext('2d');
+    
+    const labels = <?= $chart_labels ?>;
+    const dataValues = <?= $chart_values ?>;
+
+    // Gradient background for chart
+    const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+    gradient.addColorStop(0, 'rgba(236, 72, 153, 0.4)');
+    gradient.addColorStop(1, 'rgba(236, 72, 153, 0.0)');
+
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Jumlah Hasil Panen (Kg)',
+          data: dataValues,
+          borderColor: '#ec4899',
+          borderWidth: 3,
+          backgroundColor: gradient,
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: '#be185d',
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 2,
+          pointRadius: 5,
+          pointHoverRadius: 7
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top',
+            labels: {
+              font: { family: 'Plus Jakarta Sans', size: 12, weight: 'bold' },
+              color: '#475569'
+            }
+          },
+          tooltip: {
+            backgroundColor: '#0f172a',
+            padding: 12,
+            cornerRadius: 10,
+            titleFont: { family: 'Plus Jakarta Sans', size: 13, weight: 'bold' },
+            bodyFont: { family: 'Plus Jakarta Sans', size: 12 },
+            callbacks: {
+              label: function(context) {
+                return ' Panen: ' + context.parsed.y.toLocaleString('id-ID') + ' Kg';
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { font: { family: 'Plus Jakarta Sans', size: 11 }, color: '#64748b' }
+          },
+          y: {
+            grid: { color: 'rgba(251, 207, 232, 0.4)', borderDash: [4, 4] },
+            ticks: {
+              font: { family: 'Plus Jakarta Sans', size: 11 },
+              color: '#64748b',
+              callback: function(value) {
+                return value.toLocaleString('id-ID') + ' kg';
+              }
+            }
+          }
+        }
+      }
+    });
+  });
+</script>
 <?= $this->endSection() ?>

@@ -27,7 +27,7 @@
                 </a>
             </div>
             <div class="col-lg-6">
-                <img src="<?= base_url('assets/images/about-feature.svg') ?>" alt="Tentang SawitSmart" class="img-fluid rounded-3 shadow">
+                <img src="/assets/images/about-feature.svg" alt="Tentang SawitSmart" class="img-fluid rounded-3 shadow">
             </div>
         </div>
 

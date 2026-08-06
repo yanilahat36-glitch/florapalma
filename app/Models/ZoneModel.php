@@ -6,52 +6,52 @@ use CodeIgniter\Model;
 
 class ZoneModel extends Model
 {
-    protected $table = 'zones';
-    protected $primaryKey = 'id';
+    protected $table            = 'zones';
+    protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;
-    protected $returnType = 'array';
+    protected $returnType       = 'array';
+
     protected $allowedFields = [
         'farm_id',
         'zone_code',
         'name',
         'area_hectares',
-        'planted_date',
-        'expected_harvest_start',
-        'crop_age_months',
-        'soil_type',
+        'tree_count',
         'status',
     ];
+
     protected $useTimestamps = true;
-    protected $createdField = 'created_at';
-    protected $updatedField = 'updated_at';
+    protected $createdField  = 'created_at';
+    protected $updatedField  = 'updated_at';
 
     protected $validationRules = [
-        'farm_id' => 'required|integer|greater_than[0]',
-        'zone_code' => 'required|max_length[50]',
-        'name' => 'required|max_length[255]',
-        'area_hectares' => 'decimal',
-        'status' => 'in_list[active,replanting,fallow,maintenance]',
+        'farm_id'       => 'required|integer',
+        'zone_code'     => 'required|max_length[50]',
+        'name'          => 'required|max_length[255]',
+        'area_hectares' => 'required|numeric',
+        'tree_count'    => 'required|integer',
     ];
 
     protected array $casts = [
-        'farm_id' => 'integer',
+        'farm_id'       => 'integer',
         'area_hectares' => 'float',
-        'crop_age_months' => 'integer',
+        'tree_count'    => 'integer',
     ];
 
-    // Relationships
-    public function farm()
+    // Get zones with farm details
+    public function getZonesWithFarm()
     {
-        return $this->belongsTo(FarmModel::class, 'farm_id', 'id');
+        return $this->select('zones.*, farms.name as farm_name, farms.location as farm_location')
+                    ->join('farms', 'farms.id = zones.farm_id', 'left')
+                    ->orderBy('zones.id', 'DESC')
+                    ->findAll();
     }
 
-    public function tbsRecords()
+    public function getZoneWithFarmById($id)
     {
-        return $this->hasMany(TbsRecordModel::class, 'zone_id', 'id');
-    }
-
-    public function harvestingRecords()
-    {
-        return $this->hasMany(HarvestingRecordModel::class, 'zone_id', 'id');
+        return $this->select('zones.*, farms.name as farm_name')
+                    ->join('farms', 'farms.id = zones.farm_id', 'left')
+                    ->where('zones.id', $id)
+                    ->first();
     }
 }

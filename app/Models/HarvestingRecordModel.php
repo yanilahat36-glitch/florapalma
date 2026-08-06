@@ -6,56 +6,90 @@ use CodeIgniter\Model;
 
 class HarvestingRecordModel extends Model
 {
-    protected $table = 'harvesting_records';
-    protected $primaryKey = 'id';
+    protected $table            = 'harvesting_records';
+    protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;
-    protected $returnType = 'array';
+    protected $returnType       = 'array';
+
     protected $allowedFields = [
         'farm_id',
         'zone_id',
         'harvest_date',
-        'harvesting_time_start',
-        'harvesting_time_end',
-        'crew_size',
-        'bunches_harvested',
         'weight_harvested_kg',
-        'labor_hours',
-        'waste_branches_kg',
-        'weather_conditions',
-        'equipment_used',
+        'bunches_harvested',
         'notes',
-        'status',
     ];
+
     protected $useTimestamps = true;
-    protected $createdField = 'created_at';
-    protected $updatedField = 'updated_at';
+    protected $createdField  = 'created_at';
+    protected $updatedField  = 'updated_at';
 
     protected $validationRules = [
-        'farm_id' => 'required|integer|greater_than[0]',
-        'zone_id' => 'required|integer|greater_than[0]',
-        'harvest_date' => 'required|valid_date[Y-m-d]',
-        'bunches_harvested' => 'integer|greater_than_equal_to[0]',
-        'weight_harvested_kg' => 'decimal|greater_than_equal_to[0]',
-        'labor_hours' => 'decimal|greater_than_equal_to[0]',
+        'farm_id'             => 'required|integer',
+        'zone_id'             => 'required|integer',
+        'harvest_date'        => 'required|valid_date[Y-m-d]',
+        'weight_harvested_kg' => 'required|numeric',
     ];
 
     protected array $casts = [
-        'farm_id' => 'integer',
-        'zone_id' => 'integer',
-        'crew_size' => 'integer',
-        'bunches_harvested' => 'integer',
+        'farm_id'             => 'integer',
+        'zone_id'             => 'integer',
         'weight_harvested_kg' => 'float',
-        'labor_hours' => 'float',
+        'bunches_harvested'   => 'integer',
     ];
 
-    // Relationships
-    public function farm()
+    // Get panen with details kebun & blok
+    public function getHarvestsWithDetails()
     {
-        return $this->belongsTo(FarmModel::class, 'farm_id', 'id');
+        return $this->select('harvesting_records.*, farms.name as farm_name, zones.name as zone_name, zones.zone_code')
+                    ->join('farms', 'farms.id = harvesting_records.farm_id', 'left')
+                    ->join('zones', 'zones.id = harvesting_records.zone_id', 'left')
+                    ->orderBy('harvesting_records.harvest_date', 'DESC')
+                    ->findAll();
     }
 
-    public function zone()
+    public function getHarvestWithDetailsById($id)
     {
-        return $this->belongsTo(ZoneModel::class, 'zone_id', 'id');
+        return $this->select('harvesting_records.*, farms.name as farm_name, zones.name as zone_name, zones.zone_code')
+                    ->join('farms', 'farms.id = harvesting_records.farm_id', 'left')
+                    ->join('zones', 'zones.id = harvesting_records.zone_id', 'left')
+                    ->where('harvesting_records.id', $id)
+                    ->first();
+    }
+
+    // Helper: Total Produksi Bulan Ini (Kg) - Standar ANSI SQL Lintas Database
+    public function getTotalProductionThisMonth()
+    {
+        $firstDay = date('Y-m-01');
+        $lastDay  = date('Y-m-t');
+
+        $builder = $this->builder();
+        $builder->selectSum('weight_harvested_kg');
+        $builder->where('harvest_date >=', $firstDay);
+        $builder->where('harvest_date <=', $lastDay);
+        $query = $builder->get();
+        $row = $query->getRow();
+
+        return $row ? (float) ($row->weight_harvested_kg ?? 0) : 0;
+    }
+
+    // Helper: Data Grafik Produksi per Bulan / Tanggal untuk Chart.js (Dual Support MySQL & SQLite3)
+    public function getMonthlyHarvestChartData()
+    {
+        $dbDriver = strtolower($this->db->DBDriver ?? 'mysqli');
+        $builder  = $this->builder();
+
+        if ($dbDriver === 'sqlite3') {
+            $builder->select("strftime('%d/%m', harvest_date) as label_date, SUM(weight_harvested_kg) as total_kg");
+        } else {
+            $builder->select("DATE_FORMAT(harvest_date, '%d %b') as label_date, SUM(weight_harvested_kg) as total_kg");
+        }
+
+        $builder->groupBy("harvest_date");
+        $builder->orderBy("harvest_date", "ASC");
+        $builder->limit(10);
+        $query = $builder->get();
+
+        return $query->getResultArray();
     }
 }

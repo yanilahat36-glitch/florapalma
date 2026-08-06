@@ -51,7 +51,7 @@
                 </div>
             </div>
             <div class="col-lg-6">
-                <img src="<?= base_url('assets/images/sim-koperasi-feature.svg') ?>" alt="Fitur SIM Koperasi" class="img-fluid rounded-3 shadow">
+                <img src="/assets/images/sim-koperasi-feature.svg" alt="Fitur SIM Koperasi" class="img-fluid rounded-3 shadow">
             </div>
         </div>
     </div>

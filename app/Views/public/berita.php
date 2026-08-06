@@ -19,7 +19,7 @@
             <div class="col-md-6 col-lg-4">
                 <article class="card border-0 shadow-sm h-100 news-card">
                     <?php if (!empty($item['featured_image'])): ?>
-                    <img src="<?= base_url('uploads/' . $item['featured_image']) ?>" class="card-img-top" alt="<?= htmlspecialchars($item['title']) ?>" height="200" style="object-fit: cover;">
+                    <img src="/uploads/<?= $item['featured_image'] ?>" class="card-img-top" alt="<?= htmlspecialchars($item['title']) ?>" height="200" style="object-fit: cover;">
                     <?php else: ?>
                     <div class="bg-success text-white d-flex align-items-center justify-content-center" style="height: 200px;">
                         <i class="fas fa-newspaper fa-3x"></i>
@@ -60,7 +60,7 @@
                     <h3 class="fw-bold">Dapatkan Update Terbaru</h3>
                     <p class="text-muted">Berlangganan newsletter kami untuk mendapatkan informasi terbaru tentang SawitSmart dan tips pertanian sawit.</p>
                 </div>
-                <form id="newsletter-form" action="<?= base_url('api/subscribe') ?>" method="POST" class="d-flex gap-2">
+                <form id="newsletter-form" action="/api/subscribe" method="POST" class="d-flex gap-2">
                     <?= csrf_field() ?>
                     <input type="email" name="email" class="form-control" placeholder="Masukkan email Anda" required>
                     <button type="submit" class="btn btn-success">Berlangganan</button>

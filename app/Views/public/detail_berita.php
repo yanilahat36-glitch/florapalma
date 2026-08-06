@@ -19,7 +19,7 @@
         <div class="row justify-content-center">
             <div class="col-lg-8">
                 <?php if (!empty($post['featured_image'])): ?>
-                <img src="<?= base_url('uploads/' . $post['featured_image']) ?>" class="img-fluid rounded shadow-sm mb-4" alt="<?= esc($post['title']) ?>">
+                <img src="/uploads/<?= $post['featured_image'] ?>" class="img-fluid rounded shadow-sm mb-4" alt="<?= esc($post['title']) ?>">
                 <?php endif; ?>
                 <article class="content-body">
                     <?= $post['content'] ?>

@@ -22,9 +22,6 @@ class Paths
      * ---------------------------------------------------------------
      * SYSTEM FOLDER NAME
      * ---------------------------------------------------------------
-     *
-     * This must contain the name of your "system" folder. Include
-     * the path if the folder is not in the same directory as this file.
      */
     public string $systemDirectory = __DIR__ . '/../../system';
 
@@ -32,13 +29,6 @@ class Paths
      * ---------------------------------------------------------------
      * APPLICATION FOLDER NAME
      * ---------------------------------------------------------------
-     *
-     * If you want this front controller to use a different "app"
-     * folder than the default one you can set its name here. The folder
-     * can also be renamed or relocated anywhere on your server. If
-     * you do, use a full server path.
-     *
-     * @see http://codeigniter.com/user_guide/general/managing_apps.html
      */
     public string $appDirectory = __DIR__ . '/..';
 
@@ -47,20 +37,15 @@ class Paths
      * WRITABLE DIRECTORY NAME
      * ---------------------------------------------------------------
      *
-     * This variable must contain the name of your "writable" directory.
-     * The writable directory allows you to group all directories that
-     * need write permission to a single place that can be tucked away
-     * for maximum security, keeping it out of the app and/or
-     * system directories.
+     * Pada lingkungan serverless (Vercel/Lambda), filesystem bersifat
+     * read-only kecuali /tmp. Otomatis dialihkan ke /tmp/ci4writable.
      */
-    public string $writableDirectory = __DIR__ . '/../../writable';
+    public string $writableDirectory;
 
     /**
      * ---------------------------------------------------------------
      * TESTS DIRECTORY NAME
      * ---------------------------------------------------------------
-     *
-     * This variable must contain the name of your "tests" directory.
      */
     public string $testsDirectory = __DIR__ . '/../../tests';
 
@@ -68,11 +53,6 @@ class Paths
      * ---------------------------------------------------------------
      * VIEW DIRECTORY NAME
      * ---------------------------------------------------------------
-     *
-     * This variable must contain the name of the directory that
-     * contains the view files used by your application. By
-     * default this is in `app/Views`. This value
-     * is used when no value is provided to `Services::renderer()`.
      */
     public string $viewDirectory = __DIR__ . '/../Views';
 
@@ -80,11 +60,31 @@ class Paths
      * ---------------------------------------------------------------
      * ENVIRONMENT DIRECTORY NAME
      * ---------------------------------------------------------------
-     *
-     * This variable must contain the name of the directory where
-     * the .env file is located.
-     * Please consider security implications when changing this
-     * value - the directory should not be publicly accessible.
      */
     public string $envDirectory = __DIR__ . '/../../';
+
+    public function __construct()
+    {
+        // Deteksi Vercel / AWS Lambda serverless environment
+        $isServerless = isset($_ENV['VERCEL'])
+            || isset($_ENV['VERCEL_ENV'])
+            || isset($_ENV['AWS_LAMBDA_FUNCTION_NAME'])
+            || (php_uname('s') === 'Linux' && !is_writable(__DIR__ . '/../../writable'));
+
+        if ($isServerless) {
+            $tmpPath = '/tmp/ci4writable';
+
+            // Buat direktori yang dibutuhkan CI4 di /tmp
+            foreach (['', '/cache', '/debugbar', '/logs', '/session', '/tmp', '/uploads'] as $sub) {
+                $dir = $tmpPath . $sub;
+                if (!is_dir($dir)) {
+                    @mkdir($dir, 0777, true);
+                }
+            }
+
+            $this->writableDirectory = $tmpPath;
+        } else {
+            $this->writableDirectory = __DIR__ . '/../../writable';
+        }
+    }
 }

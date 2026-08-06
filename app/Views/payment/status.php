@@ -200,7 +200,7 @@ $isExpired  = $status === 'EXPIRED';
         if (count > 72) { clearInterval(timer); return; } // 6 menit max
 
         try {
-            const res  = await fetch('<?= base_url('payment/check-status') ?>/' + orderId);
+            const res  = await fetch('/payment/check-status/' + orderId);
             const json = await res.json();
 
             if (!json.success) return;
